@@ -1,7 +1,6 @@
 package server
 
 import (
-	"errors"
 	"fmt"
 	"groupie-tracker/frontend/static"
 	"groupie-tracker/internal/handlers"
@@ -27,12 +26,6 @@ func Init(link, port string) {
 		// path := r.URL.Path[len("/static/"):]
 		path := strings.TrimPrefix(r.URL.Path, "/static/")
 		path = filepath.Join(staticFilesLocation, path)
-		_, err := os.Stat(path)
-		if errors.Is(err, os.ErrNotExist) {
-			fmt.Println(path, err)
-			handlers.HandleError(w, 404, "File not found")
-			return
-		}
 		if path == staticFilesLocation {
 			handlers.HandleError(w, 403, "Forbidden")
 			return
